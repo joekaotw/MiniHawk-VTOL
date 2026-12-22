@@ -1,0 +1,13 @@
+Airframe 15524 triangles, mm [-230.747 -400.     -42.618] [165.    400.     59.898]
+ElevonLeft 846 triangles, mm [-158.77   100.3     -8.308] [-110.     339.7      3.507]
+ElevonRight 846 triangles, mm [-158.77  -339.7     -8.308] [-110.    -100.3      3.507]
+TiltMountLeft 5468 triangles, mm [ 65.597 107.    -23.364] [ 93.935 136.098   9.072]
+TiltMountRight 5468 triangles, mm [  65.597 -136.098  -23.364] [  93.935 -107.       9.072]
+Rejected parts
+Rejected scale
+Rejected position
+Rejected axes
+Valid.
+Valid.
+Gazebo scene: minihawk with five resolved visual meshes
+PASS MH01
