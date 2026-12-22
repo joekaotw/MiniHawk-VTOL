@@ -54,7 +54,7 @@ def add(node, tag, value=None, **attrs):
     return item
 
 
-def build():
+def build(output=WORLD):
     tree = ET.parse(HERE / "mh01.sdf")
     world = tree.find("world")
     world.set("name", "mh02")
@@ -125,7 +125,7 @@ def build():
     for ch in LIMITS:
         add(state, "joint_name", f"m{ch}")
     ET.indent(tree)
-    tree.write(WORLD, encoding="utf-8", xml_declaration=True)
+    tree.write(output, encoding="utf-8", xml_declaration=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""MH01 geometry and live Gazebo scene checks. Run from /work."""
+"""MH01 geometry and live Gazebo scene checks. Run from the repository root."""
 import os
 from pathlib import Path
 import subprocess as sp
@@ -98,7 +98,7 @@ def live():
             time.sleep(0.2)
         assert scene.count("visual {") == 5, scene
         for name in BOUNDS:
-            filename = f"/work/sim-ReducedGeometry/MH5_SimReduced_{name}_LOD-2.stl"
+            filename = f"{Path.cwd()}/sim-ReducedGeometry/MH5_SimReduced_{name}_LOD-2.stl"
             assert f'filename: "{filename}"' in scene, name
         print("Gazebo scene: minihawk with five resolved visual meshes")
     finally:

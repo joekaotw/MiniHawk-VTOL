@@ -7,3 +7,7 @@ Pillow 11.2.1
 gz-sim 8.16.0
 python3-gz-msgs10 10.4.0-1~noble
 python3-gz-transport13 13.7.1-1~noble
+# MH03 also runs in the existing outer Compose dev image.
+ai-brain-for-drone:farm-stage17 sha256:eb1fe73823673809f172d247b2f2cc5c8342a366128f045fc3895e223d23006d
+g++ 13.3.0
+gz-plugin2 2.0.4
