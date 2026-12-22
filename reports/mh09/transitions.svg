@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 618" width="960" height="618">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="sans-serif" font-size="14" fill="#1c3548">
+<text x="32" y="36" font-size="22" font-weight="bold">MiniHawk   /   Peak height error during transition</text>
+<text x="32" y="62">Metres from target   ·   Shorter bars indicate smaller errors   ·   Limit 5 m</text>
+<text x="32" y="96" font-weight="bold">Case</text>
+<text x="196" y="96" font-weight="bold">To forward flight</text>
+<text x="500" y="96" font-weight="bold">To vertical flight</text>
+<text x="804" y="96" font-weight="bold">Min. voltage</text>
+<rect x="26" y="114" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="135">old</text>
+<rect x="196" y="122" width="96.41" height="16" fill="#086d80"/>
+<text x="300.41280000000006" y="135">2.19</text>
+<rect x="500" y="122" width="91.35" height="16" fill="#c66128"/>
+<text x="599.3528" y="135">2.08</text>
+<text x="804" y="135">14.779 V</text>
+<text x="32" y="171">beta</text>
+<rect x="196" y="158" width="106.61" height="16" fill="#086d80"/>
+<text x="310.6120000000001" y="171">2.42</text>
+<rect x="500" y="158" width="91.86" height="16" fill="#c66128"/>
+<text x="599.8631999999999" y="171">2.09</text>
+<text x="804" y="171">14.778 V</text>
+<rect x="26" y="186" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="207">alpha</text>
+<rect x="196" y="194" width="52.40" height="16" fill="#086d80"/>
+<text x="256.39960000000013" y="207">1.19</text>
+<rect x="500" y="194" width="32.07" height="16" fill="#c66128"/>
+<text x="540.0672" y="207">0.73</text>
+<text x="804" y="207">14.736 V</text>
+<text x="32" y="243">slow</text>
+<rect x="196" y="230" width="54.51" height="16" fill="#086d80"/>
+<text x="258.51160000000004" y="243">1.24</text>
+<rect x="500" y="230" width="46.94" height="16" fill="#c66128"/>
+<text x="554.9435999999998" y="243">1.07</text>
+<text x="804" y="243">14.842 V</text>
+<rect x="26" y="258" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="279">fast</text>
+<rect x="196" y="266" width="54.06" height="16" fill="#086d80"/>
+<text x="258.0584" y="279">1.23</text>
+<rect x="500" y="266" width="59.50" height="16" fill="#c66128"/>
+<text x="567.4968" y="279">1.35</text>
+<text x="804" y="279">14.826 V</text>
+<text x="32" y="315">low</text>
+<rect x="196" y="302" width="52.50" height="16" fill="#086d80"/>
+<text x="256.5008" y="315">1.19</text>
+<rect x="500" y="302" width="32.08" height="16" fill="#c66128"/>
+<text x="540.0803999999999" y="315">0.73</text>
+<text x="804" y="315">14.807 V</text>
+<rect x="26" y="330" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="351">high</text>
+<rect x="196" y="338" width="53.56" height="16" fill="#086d80"/>
+<text x="257.5612000000001" y="351">1.22</text>
+<rect x="500" y="338" width="32.02" height="16" fill="#c66128"/>
+<text x="540.0231999999997" y="351">0.73</text>
+<text x="804" y="351">14.665 V</text>
+<text x="32" y="387">mid</text>
+<rect x="196" y="374" width="52.80" height="16" fill="#086d80"/>
+<text x="256.8000000000001" y="387">1.20</text>
+<rect x="500" y="374" width="32.08" height="16" fill="#c66128"/>
+<text x="540.0803999999999" y="387">0.73</text>
+<text x="804" y="387">13.895 V</text>
+<rect x="26" y="402" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="423">depleted</text>
+<rect x="196" y="410" width="54.06" height="16" fill="#086d80"/>
+<text x="258.0584" y="423">1.23</text>
+<rect x="500" y="410" width="32.05" height="16" fill="#c66128"/>
+<text x="540.0539999999999" y="423">0.73</text>
+<text x="804" y="423">13.035 V</text>
+<text x="32" y="459">light</text>
+<rect x="196" y="446" width="54.07" height="16" fill="#086d80"/>
+<text x="258.0716000000001" y="459">1.23</text>
+<rect x="500" y="446" width="35.71" height="16" fill="#c66128"/>
+<text x="543.7059999999999" y="459">0.81</text>
+<text x="804" y="459">14.577 V</text>
+<rect x="26" y="474" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="495">heavy</text>
+<rect x="196" y="482" width="55.26" height="16" fill="#086d80"/>
+<text x="259.25960000000003" y="495">1.26</text>
+<rect x="500" y="482" width="39.23" height="16" fill="#c66128"/>
+<text x="547.2259999999999" y="495">0.89</text>
+<text x="804" y="495">14.389 V</text>
+<text x="32" y="531">combined</text>
+<rect x="196" y="518" width="55.33" height="16" fill="#086d80"/>
+<text x="259.3256" y="531">1.26</text>
+<rect x="500" y="518" width="57.54" height="16" fill="#c66128"/>
+<text x="565.5387999999998" y="531">1.31</text>
+<text x="804" y="531">12.924 V</text>
+<rect x="26" y="546" width="906" height="32" fill="#eff4f7"/>
+<text x="32" y="567">fine</text>
+<rect x="196" y="554" width="53.99" height="16" fill="#086d80"/>
+<text x="257.9924" y="567">1.23</text>
+<rect x="500" y="554" width="33.50" height="16" fill="#c66128"/>
+<text x="541.5015999999999" y="567">0.76</text>
+<text x="804" y="567">14.729 V</text>
+</g></svg>

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.9.0 — MH09
+
+- Reduce peak height errors during both transitions. Keep MH08 defaults available.
+- 新增轉換排程、中央載重及電量測試。 [重跑說明](gazebo/MH09.md) · [測試報告](reports/tests/stage-MH09-20261222-01.md)
+
 ## v2.8.0 — MH08
 
 - Add a five-waypoint AUTO simulation with tuned fixed-wing PID, energy control and earlier braking.
