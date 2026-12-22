@@ -4,6 +4,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <sstream>
+#include "feedback.hh"
 #include <stdexcept>
 #include <gz/sim/Joint.hh>
 #include <gz/sim/Link.hh>
@@ -31,6 +32,7 @@ class Bridge {
   }
 
  public:
+  Feedback feedback;
   ~Bridge() { if (fd >= 0) close(fd); }
 
   void start(gz::sim::Model &model, gz::sim::EntityComponentManager &ecm,
@@ -73,17 +75,19 @@ class Bridge {
     auto gyro = q.RotateVectorReverse(body.WorldAngularVelocity(ecm).value_or(V::Zero));
     auto accel = q.RotateVectorReverse((vel - lastVelocity)/dt + V(0,0,9.80665));
     lastVelocity = vel;
+    const auto sensor = feedback.sample({time, gyro, accel, pos, vel, q}, f.count);
+    const auto &att = sensor.orientation;
     std::ostringstream out;
     out << std::setprecision(12) << "\n{\"timestamp\":" << time << ",\"imu\":{\"gyro\":";
-    vector(out, gyro);
+    vector(out, sensor.gyro);
     out << ",\"accel_body\":";
-    vector(out, accel);
+    vector(out, sensor.accel);
     out << "},\"position\":";
-    vector(out, pos);
+    vector(out, sensor.position);
     out << ",\"velocity\":";
-    vector(out, vel);
-    out << ",\"quaternion\":[" << q.W() << ',' << q.X() << ',' << -q.Y() << ','
-        << -q.Z() << "]}\n";
+    vector(out, sensor.velocity);
+    out << ",\"quaternion\":[" << att.W() << ',' << att.X() << ',' << -att.Y() << ','
+        << -att.Z() << "]}\n";
     auto message = out.str();
     if (sendto(fd, message.data(), message.size(), 0, reinterpret_cast<sockaddr*>(&peer),
                len) < 0) throw std::runtime_error("SITL send failed");
