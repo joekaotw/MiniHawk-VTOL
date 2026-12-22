@@ -39,3 +39,45 @@ Dockerfile 不安裝新套件。若缺少本機映像，請先參考
 [原始建置檔](https://github.com/joekaotw/ai-brain-for-drone/blob/3f8014aa516ad605913377e1d925d6d17f2a9146/docker/sitl17.Dockerfile)
 與同版 docker 目錄的鎖檔，在獨立的乾淨工作目錄重建。
 這次只驗證既有映像。
+
+## MH02 固定式測試架
+
+沿用上方 Compose 設定及既有映像。先在 MiniHawk 目錄啟動 dev。
+MH02 使用容器內附 Gazebo Transport 的系統 Python。MH01 繼續使用虛擬環境。
+
+```sh
+docker compose up -d
+docker compose exec dev /usr/bin/python3 gazebo/check_bench.py
+docker compose exec dev /usr/bin/python3 gazebo/bench.py
+docker compose exec dev gz sim -s -r /tmp/mh02.sdf
+```
+
+最後一行持續執行。在同目錄另一個終端操作同一容器。
+
+```sh
+docker compose exec dev /usr/bin/python3 gazebo/bench.py 5 45
+docker compose exec dev /usr/bin/python3 gazebo/bench.py 2 -60
+docker compose exec dev gz topic -e -t /mh02/state --json-output -d 0.1
+docker compose exec dev /usr/bin/python3 gazebo/bench.py 2 0
+docker compose exec dev /usr/bin/python3 gazebo/bench.py 5 0
+```
+
+第一個終端按 Ctrl+C 後執行 `docker compose down`。
+每次新建容器後要重新產生 /tmp/mh02.sdf。指令持續有效直到新指令或模擬停止。
+
+| 通道 | 動作 | 命令列輸入 |
+| --- | --- | --- |
+| M1 / M2 | 右前 / 左前馬達，隨各自傾轉座轉動 | 0 至 100 / −100 至 0 rad/s |
+| M4 | 後馬達 | 0 至 100 rad/s |
+| M5 / M6 | 左 / 右傾轉座 | 0° 朝前，90° 朝上 |
+| M7 / M8 | 左 / 右升降副翼 | −15° 至 15°，正值後緣上抬 |
+
+沿用 SpeedyBee 分支 de19d24 的通道配置，略過 M3。命令主題為
+`/mh02/m1` 等，訊息為 gz.msgs.Double。直接發送時角度用弧度。
+回讀 axis1.position 為弧度，axis1.velocity 為 rad/s。JSON 省略的數值欄位為零。
+測試以獨立 GZ_PARTITION 執行，避免干擾手動命令。
+
+相對於 MH5 原點，左右傾轉軸估在 (76, ±120, −8) mm，副翼軸估在
+(−110, ±220, 1) mm，後馬達估在 (−170, 0, 20) mm。
+紅色短條只指示軸轉動。世界固定機身，重力為零。
+無碰撞、推力、氣動、飛控或實機校準。位置控制增益和力矩上限只供此架測試。

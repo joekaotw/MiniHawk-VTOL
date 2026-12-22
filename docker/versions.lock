@@ -5,3 +5,5 @@ python 3.12.3
 numpy 2.2.6
 Pillow 11.2.1
 gz-sim 8.16.0
+python3-gz-msgs10 10.4.0-1~noble
+python3-gz-transport13 13.7.1-1~noble
