@@ -16,7 +16,8 @@ KEYS = set().union(*PROFILES.values()) | {
 }
 
 
-def export(folder):
+def export(folder, extra=()):
+    keys = KEYS.union(extra)
     params = {}
     log = mavutil.mavlink_connection(str(folder/"logs/00000001.BIN"))
     with (folder/"att.csv").open("w") as a, (folder/"tecs.csv").open("w") as b:
@@ -25,13 +26,13 @@ def export(folder):
         tecs.writerow(["t", "height", "hdem", "speed", "spdem", "throttle", "pitch"])
         while (s := log.recv_match(type=["PARM", "ATT", "TECS"])) is not None:
             if s.get_type() == "PARM":
-                if s.Name in KEYS:
+                if s.Name in keys:
                     params[s.Name] = s.Value
             elif s.get_type() == "ATT":
                 att.writerow([s.TimeUS/1e6, s.DesRoll, s.Roll, s.DesPitch, s.Pitch])
             else:
                 tecs.writerow([s.TimeUS/1e6, s.h, s.hdem, s.sp, s.spdem, s.th, s.ph])
-    require(params.keys() == KEYS, f"Missing {KEYS-params.keys()}")
+    require(params.keys() == keys, f"Missing {keys-params.keys()}")
     (folder/"readback.json").write_text(json.dumps(params, indent=2, sort_keys=True)+"\n")
 
 

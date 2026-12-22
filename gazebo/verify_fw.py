@@ -34,7 +34,7 @@ def evaluate(data, profile, rate):
     for axis, gains in VTOL["c"].items():
         for term, gain in zip("PID", gains):
             expected[f"Q_A_RAT_{axis}_{term}"] = gain
-    expected.update(PROFILES[profile])
+    expected.update(PROFILES[profile] if isinstance(profile, str) else profile)
     require(all(np.isclose(params[k], v) for k,v in expected.items()), "wrong gains")
     require([e[2] for e in events if e[0]=="upload"] == [0], "upload")
     require([e[2] for e in events if e[0]=="reached" and e[2]>0] == list(range(1,7)),

@@ -39,9 +39,9 @@ def setup(folder, rate, profile):
             f.write(f"{key} {value}\n")
 
 
-def fly(link, processes, folder):
+def fly(link, processes, folder, height=28, coast=False):
     m = link.mav
-    items = [(16, 0, 0, 0), (84, 0, 0, 28)] + [(16, n, e, 28) for n, e in POINTS]
+    items = [(16, 0, 0, 0), (84, 0, 0, height)] + [(16, n, e, height) for n, e in POINTS]
     items.append((85, *PAD, 0))
     tick = 0
     uploaded = started = False
@@ -87,6 +87,10 @@ def fly(link, processes, folder):
             continue
         if started and not armed:
             (folder/"events.json").write_text(json.dumps(events)+"\n")
+            if coast:
+                # Keep the physics running through rotor spin-down after disarm.
+                if link.recv_match(type="HEARTBEAT", blocking=True, timeout=8) is None:
+                    raise RuntimeError("missing post-disarm heartbeat")
             print("DISARMED")
             return
         if not armed:
