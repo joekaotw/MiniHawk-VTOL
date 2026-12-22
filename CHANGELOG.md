@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.5.0 — MH05
+
+- Add fixed-wing aerodynamic loads and ArduPlane FBWA tests. The MH04 vertical configuration remains separate.
+- 新增固定翼前飛與滑翔測試，保留 MH04 垂直任務。[操作說明](gazebo/MH05.md) · [測試報告](reports/tests/stage-MH05-20261222-01.md)
+
 ## v2.4.0 — MH04
 
 - Add ArduPlane 4.7.3 SITL and vertical flight checks. Keep the MH03 open-loop entry point.

@@ -1,0 +1,112 @@
+1 16 False -1 1500 1000
+2 16 False -1 1500 1000
+3 0 False -1 1500 1000
+3 Barometer 1 calibration complete
+3 Barometer 2 calibration complete
+3 No airspeed sensor
+3 ArduPilot Ready
+3 Field Elevation Set: 584m
+4 0 False -1 1500 1000
+5 5 False -1 1500 1000
+6 5 False -1 1500 1000
+7 5 False -1 1500 1000
+8 5 False -1 1500 1000
+9 5 False -1 1500 1000
+10 5 False -1 1500 1000
+11 5 False -1 1500 1000
+12 5 False -1 1500 1000
+12 GPS 1: probing for u-blox at 230400 baud
+12 GPS 1: detected u-blox
+13 5 False -1 1500 1000
+13 EKF3 IMU0 initialised
+13 EKF3 IMU1 initialised
+14 5 False -1 1500 1000
+15 5 False -1 1500 1000
+15 EKF3 IMU0 tilt alignment complete
+15 EKF3 IMU1 tilt alignment complete
+15 EKF3 IMU0 MAG0 initial yaw alignment complete
+15 EKF3 IMU1 MAG0 initial yaw alignment complete
+16 5 False -1 1500 1000
+17 5 False -1 1500 1000
+18 5 False -1 1500 1000
+19 5 False -1 1500 1000
+20 5 False -1 1500 1000
+21 5 False -1 1500 1000
+22 5 False -1 1500 1000
+23 5 False -1 1500 1000
+23 EKF3 IMU1 origin set
+23 EKF3 IMU0 origin set
+23 EKF3 IMU1 is using GPS
+23 EKF3 IMU0 is using GPS
+24 5 False -1 1500 1000
+25 5 False -1 1500 1000
+26 5 False -1 1500 1000
+27 5 False -1 1500 1000
+28 5 False -1 1500 1000
+28 Throttle armed
+29 5 True 0 1630 1340
+30 5 True 1 1630 1340
+31 5 True 2 1630 1340
+32 5 True 3 1630 1340
+33 5 True 4 1630 1340
+34 5 True 5 1630 1340
+35 5 True 6 1630 1340
+36 5 True 7 1630 1340
+37 5 True 8 1630 1340
+38 5 True 9 1630 1340
+39 5 True 10 1630 1340
+40 5 True 11 1630 1340
+41 5 True 12 1630 1340
+42 5 True 13 1630 1340
+43 5 True 14 1630 1340
+44 5 True 15 1450 1000
+45 5 True 16 1450 1000
+46 5 True 17 1450 1000
+47 5 True 18 1450 1000
+48 5 True 19 1450 1000
+49 5 True 20 1450 1000
+50 5 True 21 1450 1000
+51 5 True 22 1450 1000
+52 5 True 23 1450 1000
+53 5 True 24 1450 1000
+54 5 True 25 1450 1000
+55 5 True 26 1450 1000
+56 5 True 27 1450 1000
+Rejected seven invalid traces
+{
+  "launch_s": 26.071,
+  "max_launch_loss_m": 3.16346,
+  "motor_stop_s": 41.181,
+  "powered": {
+    "start_s": 33.071,
+    "dx_m": 98.06599999999999,
+    "horizontal_m": 98.06612352887683,
+    "loss_m": 0.06683000000000039,
+    "range_m": 0.2473399999999999,
+    "min_mps": 16.2613,
+    "max_mps": 16.466,
+    "max_alpha_deg": 4.729239477633425,
+    "mean_lift_N": 10.627242762063227,
+    "mean_drag_N": 1.6027620465890182,
+    "max_thrust_N": 1.56291,
+    "mean_W": 21.712999999999994,
+    "electrical_Wh": 0.03618833333333333
+  },
+  "glide": {
+    "start_s": 44.181,
+    "dx_m": 98.435,
+    "horizontal_m": 98.43575911711265,
+    "loss_m": 16.152700000000003,
+    "range_m": 16.152700000000003,
+    "min_mps": 15.9685,
+    "max_mps": 16.8557,
+    "max_alpha_deg": 4.856648102536667,
+    "mean_lift_N": 10.840942595673877,
+    "mean_drag_N": 1.6463315640599,
+    "max_thrust_N": 1.5495775412e-30,
+    "mean_W": 4.0,
+    "electrical_Wh": 0.006666666666666667,
+    "glide_ratio": 6.094074620163355
+  }
+}
+PASS MH05
