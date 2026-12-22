@@ -13,6 +13,7 @@
 #include <gz/sim/Util.hh>
 
 #include "sitl.hh"
+#include "wing.hh"
 
 namespace mh {
 using namespace gz::sim;
@@ -30,6 +31,7 @@ struct Motor {
 class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
   std::array<Motor, 3> motors{{{"m1","RotorRight"}, {"m2","RotorLeft"}, {"m4","RotorRear"}}};
   Bridge bridge;
+  Wing wing;
   Link body;
   std::vector<Link> links;
   double charge{}, capacity{}, resistance{}, efficiency{};
@@ -55,7 +57,9 @@ class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
       m.arm = p.Z();
     }
     if (cfg->HasElement("truth"))
-      bridge.start(model, ecm, cfg->Get<std::string>("truth"));
+      bridge.start(model, ecm, cfg->Get<std::string>("truth"), cfg->HasElement("wing_log"));
+    if (cfg->HasElement("wing_log"))
+      wing.start(model, ecm, cfg->Get<std::string>("wing_log"));
     capacity = cfg->Get<double>("capacity_ah") * 3600;
     charge = capacity * cfg->Get<double>("soc");
     resistance = cfg->Get<double>("resistance");
@@ -106,6 +110,8 @@ class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
       moment += r.Cross(f) + q;  // about the mesh origin
       m.rotor.AddWorldWrench(ecm, pose.Rot().RotateVector(f), pose.Rot().RotateVector(q));
     }
+    wing.update(ecm, body, motors, std::chrono::duration<double>(info.simTime).count(),
+                dt, power, charge / capacity);
     log << std::chrono::duration<double>(info.simTime).count() << ',' << dt << ','
         << body.WorldLinearVelocity(ecm).value_or(Vec::Zero).Z() << ','
         << open - resistance * amps << ',' << amps << ',' << charge / capacity

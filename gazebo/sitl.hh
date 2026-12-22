@@ -25,6 +25,7 @@ class Bridge {
   V lastVelocity;
   std::array<gz::sim::Joint, 4> servos;
   std::ofstream truth;
+  bool fixedWing = false;
   static void vector(std::ostream &out, const V &v) {
     out << '[' << v.X() << ',' << -v.Y() << ',' << -v.Z() << ']';
   }
@@ -33,7 +34,8 @@ class Bridge {
   ~Bridge() { if (fd >= 0) close(fd); }
 
   void start(gz::sim::Model &model, gz::sim::EntityComponentManager &ecm,
-             const std::string &path) {
+             const std::string &path, bool wingEnabled) {
+    fixedWing = wingEnabled;
     truth.open(path);
     truth << "t,frame,n,e,h,vz,roll,pitch,yaw,m1,m2,m4,m5,m6,m7,m8\n";
     for (int i = 0; i < 4; ++i) {
@@ -97,7 +99,8 @@ class Bridge {
       auto rates = servos[i].Velocity(ecm);
       if (!rates || rates->empty()) continue;
       double torque = i < 2 ? 2*(goal-p->front())-.012*rates->front()
-                            : .04*(goal-p->front())-.0013*rates->front();
+                            : (fixedWing ? .30 : .04)*(goal-p->front())
+                              - (fixedWing ? .002 : .0013)*rates->front();
       servos[i].SetForce(ecm, {std::clamp(torque, -.4, .4)});
     }
     if (f.count % 10 == 0) {

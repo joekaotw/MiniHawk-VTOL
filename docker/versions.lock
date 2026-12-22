@@ -14,3 +14,7 @@ gz-plugin2 2.0.4
 # MH04 Linux SITL. GPL-3.0, upstream d9c5097c3d8333435712ffed86bca8ce00c4bb46
 pymavlink 2.4.49
 ArduPlane 4.7.3 https://firmware.ardupilot.org/Plane/stable-4.7.3/SITL_x86_64_linux_gnu/arduplane sha256:aac82da9b48daab10e72f46cd5d963f03ae8f488dd77a9fdc2efa41a18623785
+# MH05 final verification, existing shared service after container replacement.
+ai-brain-for-drone:farm-stage17 sha256:deb505d771baaa28266238ebee718623e10d747a162ba391a6dcb30f24041633
+gz-math7 7.7.0
+matplotlib 3.10.3

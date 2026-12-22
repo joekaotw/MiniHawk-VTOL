@@ -112,11 +112,11 @@ def fly(link, processes, folder):
     raise RuntimeError("Mission timeout")
 
 
-def trial(folder):
+def trial(folder, *, setup=world, control=fly, check=verify, defaults=HERE / "mh04.parm", rate=500):
     if hashlib.sha256(PLANE.read_bytes()).hexdigest() != DIGEST:
         raise RuntimeError("Unexpected ArduPlane version")
     folder.mkdir(parents=True)
-    world(folder)
+    setup(folder)
     procs = []
     link = mavutil.mavlink_connection("udpin:127.0.0.1:14604", source_system=255)
     try:
@@ -124,15 +124,15 @@ def trial(folder):
             ("gz", ["gz", "sim", "-s", "-r", "mh04.sdf"]),
             ("plane", [str(PLANE), "-w", "--model", "JSON:127.0.0.1",
                        "--sim-port-out", "19042", "--serial0", "udpclient:127.0.0.1:14604",
-                       "--serial1", "none", "--serial2", "none", "--rate", "500",
+                       "--serial1", "none", "--serial2", "none", "--rate", str(rate),
                        "--speedup", "5", "--home", "-35.363262,149.165237,584,0",
-                       "--defaults", str(HERE / "mh04.parm")])]:
+                       "--defaults", str(defaults)])]:
             with (folder / (name + ".log")).open("w") as out:
                 procs.append(sp.Popen(args, cwd=folder, stdout=out, stderr=sp.STDOUT,
                                       env={**os.environ, "GZ_PARTITION": "minihawk04"}))
             if name == "gz":
                 time.sleep(1.5)
-        fly(link, procs, folder)
+        control(link, procs, folder)
     finally:
         link.close()
         for p in procs:
@@ -143,7 +143,7 @@ def trial(folder):
             except sp.TimeoutExpired:
                 p.kill()
                 p.wait()
-    verify(folder)
+    check(folder)
 
 
 if __name__ == "__main__":
