@@ -1,0 +1,39 @@
+Analytic inertia OK, rejected 11 invalid inputs
+Valid.
+drop: impulse residual 0.000000 N s, final 16.7868 V, 0.2383 A, used 0.166797 C, cutoff 0
+kg, neutral CG m, principal kg m^2, m/s^2 1.1 [ 1.19636364e-02 -3.94255335e-19  1.27272727e-04] [0.00618073 0.02684317 0.03275722] -9.806650000000001
+  m1 0.00000 N -0.000000 Nm 0.000 deg
+  m2 0.00000 N -0.000000 Nm 0.000 deg
+  m4 0.00000 N 0.000000 Nm 90.000 deg
+Valid.
+front: impulse residual 0.000017 N s, final 16.4321 V, 6.6349 A, used 4.168377 C, cutoff 0
+  m1 2.56000 N -0.025600 Nm -0.000 deg
+  m2 2.56000 N 0.025600 Nm -0.000 deg
+  m4 0.00000 N -0.000000 Nm 90.000 deg
+Valid.
+rear: impulse residual 0.019080 N s, final 16.5748 V, 4.0618 A, used 2.559602 C, cutoff 0
+  m1 0.00000 N 0.000000 Nm -0.000 deg
+  m2 0.00000 N 0.000000 Nm -0.000 deg
+  m4 2.94000 N -0.035280 Nm 90.000 deg
+Valid.
+rear_half_step: impulse residual 0.009571 N s, final 16.5748 V, 4.0618 A, used 2.560558 C, cutoff 0
+  m1 0.00000 N 0.000000 Nm -0.000 deg
+  m2 0.00000 N 0.000000 Nm -0.000 deg
+  m4 2.94000 N -0.035280 Nm 90.000 deg
+Valid.
+split: impulse residual 0.004931 N s, final 16.2105 V, 10.6319 A, used 6.664824 C, cutoff 0
+  m1 2.56000 N -0.025600 Nm 89.170 deg
+  m2 2.56000 N 0.025600 Nm 44.166 deg
+  m4 2.94000 N -0.035280 Nm 90.000 deg
+Valid.
+vertical: impulse residual 0.008285 N s, final 16.2105 V, 10.6319 A, used 6.664824 C, cutoff 0
+  m1 2.56000 N -0.025600 Nm 89.245 deg
+  m2 2.56000 N 0.025600 Nm 89.240 deg
+  m4 2.94000 N -0.035280 Nm 90.000 deg
+Valid.
+empty: impulse residual 0.000000 N s, final 13.2000 V, 0.0000 A, used 0.000000 C, cutoff 1
+Valid.
+sag: impulse residual 0.000067 N s, final 14.0997 V, 0.0000 A, used 0.394696 C, cutoff 1
+Valid.
+depleted: impulse residual 0.000000 N s, final 13.2000 V, 0.0000 A, used 0.050367 C, cutoff 1
+PASS MH03

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.0 — MH03
+
+- Add a free-body Gazebo model with rotor thrust, reaction torque and a synthetic 4S battery. Retain the MH01 and MH02 entry points.
+- 新增無約束機體、三馬達推進與模擬電池。保留靜態與關節測試。[測試報告](reports/tests/stage-MH03-20261222-01.md)
+
 ## v2.2.0 — MH02
 
 - Add a fixed seven-joint Gazebo fixture. Retain the static MH01 scene and the existing Docker image.
