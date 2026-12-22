@@ -18,3 +18,5 @@ ArduPlane 4.7.3 https://firmware.ardupilot.org/Plane/stable-4.7.3/SITL_x86_64_li
 ai-brain-for-drone:farm-stage17 sha256:deb505d771baaa28266238ebee718623e10d747a162ba391a6dcb30f24041633
 gz-math7 7.7.0
 matplotlib 3.10.3
+# MH07 shared Compose dev image used for paired trials and restore.
+ai-brain-for-drone:farm-stage17 sha256:66add99108614d631bf92e1b42be81697be54f58cfcb796eb38171e3fca00565
