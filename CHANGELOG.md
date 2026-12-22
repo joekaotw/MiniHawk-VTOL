@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.0 — MH08
+
+- Add a five-waypoint AUTO simulation with tuned fixed-wing PID, energy control and earlier braking.
+- 新增固定翼 PID、TECS 與進場減速設定。沿用 MH07 C 垂直增益及原有動力。[重跑說明](gazebo/MH08.md) · [測試報告](reports/tests/stage-MH08-20261222-01.md)
+
 ## v2.7.0 — MH07
 
 - Add an optional VTOL rate PID profile and paired step tests. Keep the previous simulation defaults.

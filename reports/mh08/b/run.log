@@ -1,0 +1,88 @@
+3 Barometer 1 calibration complete
+3 Barometer 2 calibration complete
+3 No airspeed sensor
+3 ArduPilot Ready
+3 Field Elevation Set: 584m
+5 0 False -0.00350425 4.58616e-06 0.0799977 1.15088e-05
+8 Flight plan received
+10 0 False -0.00350394 4.80842e-06 0.0799997 1.21147e-06
+11 GPS 1: probing for u-blox at 230400 baud
+11 GPS 1: detected u-blox
+12 EKF3 IMU0 initialised
+12 EKF3 IMU1 initialised
+14 EKF3 IMU0 tilt alignment complete
+14 EKF3 IMU1 tilt alignment complete
+14 EKF3 IMU0 MAG0 initial yaw alignment complete
+14 EKF3 IMU1 MAG0 initial yaw alignment complete
+15 0 False -0.00350394 4.80842e-06 0.0799997 1.21147e-06
+20 0 False -0.00350394 4.80842e-06 0.0799997 1.21147e-06
+22 EKF3 IMU0 origin set
+22 EKF3 IMU1 origin set
+22 EKF3 IMU0 is using GPS
+22 EKF3 IMU1 is using GPS
+25 0 False -0.00350394 4.80842e-06 0.0799997 1.21147e-06
+MISSION_ITEM_REACHED {seq : 0}
+27 VTOL airbrake v=0.0 d=0 sd=0 h=-0.0
+MISSION_ITEM_REACHED {seq : 0}
+27 VTOL airbrake v=0.0 d=0 sd=0 h=-0.0
+27 VTOL airbrake v=0.0 d=0 sd=0 h=-0.0
+28 Throttle armed
+28 VTOL position1 v=0.0 d=0.0 h=-0.0 dc=0.0
+28 VTOL position2 started v=0.0 d=0.0 h=-0.0
+30 10 True -0.00255124 -5.48763e-05 0.079975 0.016656
+30 Mission: 1 VTOLTakeoff
+35 10 True 0.122269 0.00509929 10.0375 2.59012
+40 10 True 0.0394709 -0.0152283 22.5543 2.50948
+MISSION_ITEM_REACHED {seq : 1}
+42 Mission: 2 WP
+42 Transition airspeed wait
+45 10 True 6.66534 0.0452976 29.9115 7.63503
+45 Transition airspeed reached 12.0
+46 Transition done
+50 10 True 86.6188 0.195898 29.5907 17.8881
+55 10 True 172.126 0.0631192 28.4148 16.8842
+MISSION_ITEM_REACHED {seq : 2}
+58 Reached waypoint #2 dist 2m
+58 Mission: 3 WP
+60 10 True 255.099 -2.16238 27.8816 16.5229
+65 10 True 332.025 -28.6202 27.9314 16.1731
+MISSION_ITEM_REACHED {seq : 3}
+66 Reached waypoint #3 dist 2m
+66 Mission: 4 WP
+70 10 True 410.007 -46.3238 28.0083 16.0635
+75 10 True 489.887 -41.7655 28.018 16.0075
+MISSION_ITEM_REACHED {seq : 4}
+75 Reached waypoint #4 dist 3m
+75 Mission: 5 WP
+80 10 True 567.401 -24.1402 28.1286 15.9479
+MISSION_ITEM_REACHED {seq : 5}
+84 Reached waypoint #5 dist 2m
+84 Mission: 6 WP
+85 10 True 642.548 3.14581 28.0083 16.0527
+90 10 True 722.26 3.94085 28.0754 15.9718
+MISSION_ITEM_REACHED {seq : 6}
+93 Passed waypoint #6 dist 1m
+93 Mission: 7 VTOLLand
+93 VTOL approach d=149.5
+95 10 True 800.607 0.388304 27.3812 14.5546
+98 VTOL airbrake v=14.9 d=74 sd=74 h=27.3
+100 10 True 873.62 -0.13125 27.4472 12.903
+102 VTOL position1 v=12.4 d=21.2 h=27.4 dc=10.3
+103 VTOL Overshoot d=0.2 cs=2.4 yerr=-76.7
+104 VTOL position2 started v=9.0 d=7.3 h=27.5
+105 10 True 930.6 -0.54524 27.5656 8.27865
+110 10 True 922.527 -0.170859 27.5549 2.02112
+110 Land descend started
+115 10 True 920.589 0.00140027 21.57 1.49801
+120 10 True 919.749 0.00780859 14.0808 1.49562
+125 10 True 920.038 0.00415675 6.62414 1.34768
+130 10 True 919.928 -0.00749596 2.7551 0.396842
+132 Land final started
+135 10 True 919.971 -0.00136445 1.50412 0.195658
+140 10 True 919.973 0.00165109 0.504022 0.197035
+145 10 True 920.012 0.00261489 0.0799554 0.0188984
+149 Land complete
+149 Throttle disarmed
+150 10 False 920.051 0.00260382 0.0799778 0.0165065
+DISARMED
+Trace ready /tmp/mh8b

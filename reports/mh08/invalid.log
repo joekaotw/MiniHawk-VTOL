@@ -1,0 +1,6 @@
+usage: waypoints.py [-h] [--rate {500,1000}]
+                    folder {base,energy,time,a,b,approach,tuned}
+waypoints.py: error: argument profile: invalid choice: 'invalid' (choose from 'base', 'energy', 'time', 'a', 'b', 'approach', 'tuned')
+usage: waypoints.py [-h] [--rate {500,1000}]
+                    folder {base,energy,time,a,b,approach,tuned}
+waypoints.py: error: argument --rate: invalid choice: 750 (choose from 500, 1000)
