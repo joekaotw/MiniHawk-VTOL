@@ -1,0 +1,122 @@
+1 ready mode 16 armed False
+2 ready mode 16 armed False
+3 ready mode 0 armed False
+3 Barometer 1 calibration complete
+3 Barometer 2 calibration complete
+3 No airspeed sensor
+3 ArduPilot Ready
+3 Field Elevation Set: 584m
+4 ready mode 0 armed False
+5 ready mode 15 armed False
+5 VTOL airbrake v=0.0 d=0 sd=0 h=-0.0
+5 VTOL airbrake v=0.0 d=0 sd=0 h=0.3
+5 VTOL airbrake v=0.0 d=0 sd=0 h=0.3
+6 ready mode 15 armed False
+6 VTOL position1 v=0.0 d=0.0 h=0.2 dc=0.0
+6 VTOL position2 started v=0.0 d=0.0 h=0.2
+6 EKF3 IMU0 initialised
+6 EKF3 IMU1 initialised
+7 ready mode 15 armed False
+8 ready mode 15 armed False
+8 EKF3 IMU0 tilt alignment complete
+8 EKF3 IMU1 tilt alignment complete
+8 EKF3 IMU0 MAG0 initial yaw alignment complete
+8 EKF3 IMU1 MAG0 initial yaw alignment complete
+9 ready mode 15 armed False
+10 ready mode 15 armed False
+11 ready mode 15 armed False
+12 ready mode 15 armed False
+12 GPS 1: probing for u-blox at 230400 baud
+12 GPS 1: detected u-blox
+13 ready mode 15 armed False
+14 ready mode 15 armed False
+15 ready mode 15 armed False
+16 ready mode 15 armed False
+17 ready mode 15 armed False
+18 ready mode 15 armed False
+19 ready mode 15 armed False
+20 ready mode 15 armed False
+21 ready mode 15 armed False
+22 ready mode 15 armed False
+22 EKF3 IMU0 origin set
+22 EKF3 IMU1 origin set
+23 ready mode 15 armed False
+24 ready mode 15 armed False
+25 ready mode 15 armed False
+26 ready mode 15 armed False
+27 ready mode 15 armed False
+28 ready mode 15 armed False
+28 ACK 400 0
+28 Throttle armed
+29 ready mode 15 armed True
+29 ACK 22 0
+29 VTOL Position1 d=0.0
+30 hold mode 15 armed True
+31 hold mode 15 armed True
+32 hold mode 15 armed True
+33 hold mode 15 armed True
+34 hold mode 15 armed True
+35 hold mode 15 armed True
+36 hold mode 15 armed True
+37 hold mode 15 armed True
+38 hold mode 15 armed True
+39 hold mode 15 armed True
+40 hold mode 15 armed True
+41 hold mode 15 armed True
+42 hold mode 15 armed True
+43 hold mode 15 armed True
+44 hold mode 15 armed True
+45 hold mode 15 armed True
+46 hold mode 15 armed True
+47 hold mode 15 armed True
+48 hold mode 15 armed True
+49 hold mode 15 armed True
+50 hold mode 15 armed True
+51 hold mode 15 armed True
+52 hold mode 15 armed True
+53 land mode 20 armed True
+54 land mode 20 armed True
+55 land mode 20 armed True
+56 land mode 20 armed True
+57 land mode 20 armed True
+58 land mode 20 armed True
+59 land mode 20 armed True
+60 land mode 20 armed True
+61 land mode 20 armed True
+62 land mode 20 armed True
+63 land mode 20 armed True
+64 land mode 20 armed True
+65 land mode 20 armed True
+66 land mode 20 armed True
+67 land mode 20 armed True
+68 land mode 20 armed True
+69 land mode 20 armed True
+69 EKF3 IMU1 is using GPS
+69 EKF3 IMU0 is using GPS
+70 land mode 20 armed True
+71 land mode 20 armed True
+72 land mode 20 armed True
+73 land mode 20 armed True
+74 land mode 20 armed True
+75 land mode 20 armed True
+76 land mode 20 armed True
+76 Land complete
+76 Throttle disarmed
+77 land mode 20 armed False
+DISARMED
+Rejected six invalid traces
+{
+  "hold_start_s": 39.062,
+  "hold_end_s": 49.062,
+  "samples": 501,
+  "height_min_m": 4.99223,
+  "height_max_m": 5.00574,
+  "hover_radius_m": 0.19681894342031714,
+  "mission_radius_m": 0.23145969303651986,
+  "max_descent_speed_below_15cm_mps": 0.196579,
+  "contact_s": 65.622,
+  "final_height_m": -3.82104e-05,
+  "final_vz_mps": 0.00203099,
+  "elapsed_s": 47.019999999999996
+}
+PASS MH04

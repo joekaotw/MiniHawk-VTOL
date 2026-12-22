@@ -1,0 +1,2 @@
+usage: transition.py [-h] [--rate {500,1000}] folder
+transition.py: error: argument --rate: invalid choice: 750 (choose from 500, 1000)

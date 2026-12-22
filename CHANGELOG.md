@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.6.0 — MH06
+
+- Add a continuous ground takeoff, fixed-wing flight, hover and vertical landing test. Keep the MH05 propulsion model.
+- 新增垂直起飛、雙向轉換、懸停及就地降落的連續任務。沿用 MH05 動力。[操作說明](gazebo/MH06.md) · [測試報告](reports/tests/stage-MH06-20261222-01.md)
+
 ## v2.5.0 — MH05
 
 - Add fixed-wing aerodynamic loads and ArduPlane FBWA tests. The MH04 vertical configuration remains separate.
