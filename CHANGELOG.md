@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.10.0 — MH10
+
+- Test wind, measurement errors, feedback delay and battery placement on the MH09 route.
+- 在相同五航點航線驗證風場、雜訊、回授延遲及重心變化。 [重跑說明](gazebo/MH10.md) · [測試報告](reports/tests/stage-MH10-20261222-01.md)
+
 ## v2.9.0 — MH09
 
 - Reduce peak height errors during both transitions. Keep MH08 defaults available.

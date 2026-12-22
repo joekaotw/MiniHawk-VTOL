@@ -1,0 +1,40 @@
+{
+  "out": {
+    "seconds": 13.980000000000004,
+    "peak_m": 1.2248000000000019,
+    "min_m": 28.026600000000002,
+    "max_m": 29.224800000000002,
+    "attitude_deg": 3.2511974422682948,
+    "peak_speed": 17.7222,
+    "high_alpha_s": 0.0
+  },
+  "inbound": {
+    "seconds": 11.920000000000002,
+    "peak_m": 2.3499000000000017,
+    "min_m": 27.8133,
+    "max_m": 30.3499,
+    "attitude_deg": 27.114425513653025,
+    "peak_speed": 16.022,
+    "high_alpha_s": 0.82
+  },
+  "miss_m": 1.3527421631633998,
+  "pad_m": 0.014526272841041509,
+  "entry_speed": 16.022,
+  "soc_inbound": 0.905833,
+  "overrun_m": 0.9470000000000027,
+  "min_volts": 14.72096471623,
+  "soc_end": 0.768747,
+  "cruise_mean": 16.069544024024022,
+  "speed_mae": 0.08274366366366362,
+  "height_mae": 0.07801429429429317,
+  "duration_s": 124.98000000000002,
+  "passed": true,
+  "gyro_sigma": 0.0,
+  "accel_sigma": 0.0,
+  "roll_sigma_deg": 0.0,
+  "delay_ms": 0.0,
+  "cg_shift_mm": 0.0,
+  "air_min": 17.8785,
+  "air_max": 18.3862,
+  "air_mae": 2.019076996996997
+}
