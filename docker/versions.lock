@@ -20,3 +20,5 @@ gz-math7 7.7.0
 matplotlib 3.10.3
 # MH07 shared Compose dev image used for paired trials and restore.
 ai-brain-for-drone:farm-stage17 sha256:66add99108614d631bf92e1b42be81697be54f58cfcb796eb38171e3fca00565
+# MH08 shared Compose dev image for AUTO trials and MH07 restore.
+ai-brain-for-drone:farm-stage17 sha256:782d15759df1b4e6432c91a4cea1da9178d2e92bfaf0d642a5f09660c0379ad0
