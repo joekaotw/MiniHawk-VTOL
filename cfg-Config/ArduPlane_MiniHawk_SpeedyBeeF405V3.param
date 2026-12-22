@@ -1,0 +1,236 @@
+# MiniHawk-VTOL on SpeedyBee F405 V3 (ArduPilot target speedybeef4v3)
+# For ArduPlane V4.7.2, custom build 4a8ad102 (firmware/custom-4a8ad102/.../arduplane.apj).
+# Adapted from ArduPlane_MiniHawk_mRo_PixRacerPro.param.
+# Hardware: ELRS on UART2, 4-in-1 ESC, M8N GPS+compass (UART6 + I2C),
+#           I2C airspeed sensor, MicoAir MTF-02 flow/range sensor on UART3,
+#           FC mounted with its arrow pointing at the tail.
+#
+# LOAD IN TWO PASSES (Mission Planner > Config > Full Parameter List > Load from file):
+#   1. Load, Write Params, reboot. This turns on Q_ENABLE / Q_TILT_ENABLE / Q_WVANE_ENABLE / FLOW / RNGFND,
+#      which makes their hidden sub-parameters appear.
+#   2. Load the same file again, Write Params, reboot.
+# PROPS OFF and servo linkages DISCONNECTED until outputs are verified.
+# After loading: accel cal, compass cal, radio cal, ESC/motor test, servo endpoint check.
+
+# ---------- Board orientation ----------
+AHRS_ORIENTATION,4          # Yaw180: FC arrow faces the tail
+AHRS_EKF_TYPE,3
+EK3_ENABLE,1
+SCHED_LOOP_RATE,300
+
+# ---------- VTOL / tilt-rotor tricopter ----------
+Q_ENABLE,1
+Q_FRAME_CLASS,7             # Tri
+Q_FRAME_TYPE,1
+Q_TILT_ENABLE,1
+Q_TILT_TYPE,2               # Vectored yaw
+Q_TILT_MASK,3               # Motors 1 and 2 tilt
+Q_TILT_MAX,55
+Q_TILT_RATE_UP,75
+Q_TILT_RATE_DN,15
+Q_TILT_YAW_ANGLE,14
+Q_M_YAW_SV_ANGLE,12
+Q_OPTIONS,1056              # bit5 QRTL on RC failsafe in VTOL, bit10 tilt-yaw when disarmed
+Q_ASSIST_SPEED,-1           # repo flew with assist off; -1 avoids the pre-arm error (14 would enable it)
+Q_ASSIST_ALT,0
+Q_ASSIST_ANGLE,0
+Q_ASSIST_DELAY,0.5
+Q_TRANS_FAIL,0
+Q_TRANSITION_MS,1000
+Q_TRANS_DECEL,2.5
+Q_TRIM_PITCH,9
+Q_FW_LND_APR_RAD,85
+Q_RTL_MODE,1
+Q_RTL_ALT,40
+Q_WVANE_ENABLE,1            # nose into wind
+Q_WVANE_GAIN,0.4
+
+# ---------- VTOL motors (4-in-1 ESC) ----------
+Q_M_PWM_TYPE,4              # DShot150
+Q_M_PWM_MIN,1000
+Q_M_PWM_MAX,2000
+Q_M_SPIN_ARM,0.05
+Q_M_SPIN_MIN,0.1
+Q_M_SPIN_MAX,1
+Q_M_SPOOL_TIME,0.5
+Q_M_THST_EXPO,0.25
+Q_M_HOVER_LEARN,2
+Q_M_YAW_HEADROOM,50
+Q_RC_SPEED,490
+SERVO_BLH_AUTO,1            # allows BLHeli/Bluejay passthrough configuration
+
+# ---------- VTOL attitude control (repo values, units converted) ----------
+Q_A_ANGLE_MAX,30            # deg (was Q_ANGLE_MAX 3000 cdeg)
+Q_A_ACC_R_MAX,1100          # deg/s/s (was Q_A_ACCEL_R_MAX 110000 cdeg/s/s)
+Q_A_ACC_P_MAX,1100
+Q_A_ACC_Y_MAX,270
+Q_A_RAT_RLL_P,0.45
+Q_A_RAT_RLL_I,0.25
+Q_A_RAT_RLL_D,0.003
+Q_A_RAT_RLL_FF,0
+Q_A_RAT_RLL_IMAX,0.5
+Q_A_RAT_RLL_FLTD,15
+Q_A_RAT_RLL_FLTE,0
+Q_A_RAT_RLL_FLTT,20
+Q_A_RAT_PIT_P,0.15
+Q_A_RAT_PIT_I,0.15
+Q_A_RAT_PIT_D,0.0005
+Q_A_RAT_PIT_FF,0
+Q_A_RAT_PIT_IMAX,0.5
+Q_A_RAT_PIT_FLTD,15
+Q_A_RAT_PIT_FLTE,0
+Q_A_RAT_PIT_FLTT,20
+Q_A_RAT_YAW_P,0.6
+Q_A_RAT_YAW_I,0.1
+Q_A_RAT_YAW_D,0.02
+Q_A_RAT_YAW_FF,0.1
+Q_A_RAT_YAW_IMAX,0.5
+Q_A_RAT_YAW_FLTD,0
+Q_A_RAT_YAW_FLTE,10
+Q_A_RAT_YAW_FLTT,20
+Q_AUTOTUNE_AXES,2
+Q_AUTOTUNE_AGGR,0.1
+Q_AUTOTUNE_MIN_D,0.001
+
+# ---------- Outputs ----------
+# Group 1 (1-4) = DShot motors, group 2 (5-8) = PWM servos. Never plug a servo into 1-4.
+SERVO1_FUNCTION,33          # ESC M1: right front motor (CCW)
+SERVO1_MIN,1000
+SERVO1_MAX,2000
+SERVO2_FUNCTION,34          # ESC M2: left front motor (CW)
+SERVO2_MIN,1000
+SERVO2_MAX,2000
+SERVO3_FUNCTION,0           # ESC M3: unused
+SERVO4_FUNCTION,36          # ESC M4: rear motor (CCW)
+SERVO4_MIN,1000
+SERVO4_MAX,2000
+SERVO5_FUNCTION,75          # FC M5: left tilt servo
+SERVO5_MIN,1200             # safe starting limits; calibrate toward ~1080/1920
+SERVO5_MAX,1800
+SERVO5_TRIM,1500
+SERVO5_REVERSED,0
+SERVO6_FUNCTION,76          # FC M6: right tilt servo
+SERVO6_MIN,1200
+SERVO6_MAX,1800
+SERVO6_TRIM,1500
+SERVO6_REVERSED,1
+SERVO7_FUNCTION,77          # FC M7: left elevon
+SERVO7_MIN,1100
+SERVO7_MAX,1900
+SERVO7_TRIM,1500
+SERVO7_REVERSED,1
+SERVO8_FUNCTION,78          # FC M8: right elevon
+SERVO8_MIN,1100
+SERVO8_MAX,1900
+SERVO8_TRIM,1500
+SERVO8_REVERSED,0
+SERVO9_FUNCTION,120         # LED pad: NeoPixel wingtip LEDs
+NTF_LED_LEN,2
+
+# ---------- RC (ELRS on UART2, CRSF) ----------
+SERIAL2_PROTOCOL,23         # RCIN
+RC_PROTOCOLS,1              # bit0 = all protocols (CRSF detected automatically)
+RCMAP_ROLL,1
+RCMAP_PITCH,2
+RCMAP_THROTTLE,3
+RCMAP_YAW,4
+RC5_OPTION,153              # CH5 (ELRS AUX1, 2-pos) = arm/disarm
+FLTMODE_CH,6                # CH6 3-position switch
+FLTMODE1,5                  # low  = FBWA
+FLTMODE2,5
+FLTMODE3,17
+FLTMODE4,17                 # mid  = QSTABILIZE
+FLTMODE5,19
+FLTMODE6,19                 # high = QLOITER (repo used AUTO here)
+RC7_OPTION,51               # CH7 = MANUAL override (hand-launch trick from README)
+RC8_OPTION,0
+THR_FAILSAFE,1
+FS_LONG_ACTN,1              # RTL
+FS_LONG_TIMEOUT,3
+FS_SHORT_ACTN,1
+
+# ---------- GPS + compass (M8N on UART6 + I2C) ----------
+SERIAL6_PROTOCOL,5
+GPS1_TYPE,1
+COMPASS_ENABLE,1
+COMPASS_AUTO_ROT,2
+
+# ---------- Airspeed (I2C) ----------
+ARSPD_TYPE,1                # MS4525D0 (change if your sensor differs)
+ARSPD_BUS,0                 # this board's only I2C bus is bus 0
+ARSPD_USE,1
+ARSPD_TUBE_ORDR,2           # auto-detect at first; repo later fixed this to 0
+AIRSPEED_STALL,15
+AIRSPEED_MIN,17
+AIRSPEED_CRUISE,19
+AIRSPEED_MAX,32
+
+# ---------- MTF-02 optical flow + rangefinder (UART3, MAVLink) ----------
+# REQUIRES the custom build in firmware/custom-4a8ad102 (custom.ardupilot.org build 4a8ad102).
+# The stock speedybeef4v3 firmware has no optical flow and no MAVLink rangefinder driver.
+# Set the MTF-02 to "mav_apm" output in MicoAssistant, with a MAVLink ID other than 1.
+SERIAL3_PROTOCOL,2          # MAVLink2 (becomes MAVLink channel 2 -> MAV2_*)
+SERIAL3_BAUD,115
+MAV2_OPTIONS,2              # don't forward MAVLink to/from the sensor (appears after pass 1)
+FLOW_TYPE,5                 # MAVLink
+RNGFND1_TYPE,10             # MAVLink
+RNGFND1_ORIENT,25           # down
+RNGFND1_MIN,0.05            # m
+RNGFND1_MAX,2.5             # m
+RNGFND_LANDING,1            # use rangefinder for VTOL takeoff/landing
+# Flow is NOT fused into navigation (EK3_SRC1_VELXY stays 3 = GPS). It is logged and
+# available; enabling it as a navigation source is a later, deliberate step.
+
+# ---------- Battery (4S 1300) ----------
+BATT_MONITOR,4
+BATT_VOLT_PIN,10
+BATT_CURR_PIN,11
+BATT_CAPACITY,1300
+BATT_LOW_VOLT,14.0
+BATT_CRT_VOLT,13.2
+BATT_FS_LOW_ACT,1           # RTL
+BATT_FS_CRT_ACT,4           # QLAND
+
+# ---------- Fixed-wing limits and tuning (repo values, renamed for 4.7) ----------
+ROLL_LIMIT_DEG,55
+PTCH_LIM_MAX_DEG,20
+PTCH_LIM_MIN_DEG,-25
+PTCH_TRIM_DEG,3.5
+TRIM_THROTTLE,55
+TECS_PTCH_FF_V0,19
+SCALING_SPEED,15
+STAB_PITCH_DOWN,2
+STALL_PREVENTION,0
+STICK_MIXING,1
+MIXING_GAIN,0.5
+KFF_RDDRMIX,0
+RUDD_DT_GAIN,3
+NAVL1_PERIOD,11
+WP_RADIUS,40
+WP_LOITER_RAD,60
+RTL_AUTOLAND,2
+AUTOTUNE_LEVEL,7
+RLL_RATE_P,0.08
+RLL_RATE_I,0.15
+RLL_RATE_D,0
+RLL_RATE_FF,0.345
+RLL_RATE_IMAX,0.666
+RLL_RATE_FLTD,4
+RLL_RATE_FLTE,7
+RLL_RATE_FLTT,3
+RLL_RATE_SMAX,150
+RLL2SRV_RMAX,90
+RLL2SRV_TCONST,0.4
+PTCH_RATE_P,0.04
+PTCH_RATE_I,0.15
+PTCH_RATE_D,0
+PTCH_RATE_FF,0.345
+PTCH_RATE_IMAX,0.666
+PTCH_RATE_FLTD,4
+PTCH_RATE_FLTE,7
+PTCH_RATE_FLTT,1.5
+PTCH_RATE_SMAX,150
+PTCH2SRV_RLL,1
+PTCH2SRV_RMAX_DN,90
+PTCH2SRV_RMAX_UP,90
+PTCH2SRV_TCONST,0.4
