@@ -1,0 +1,21 @@
+Python 3.12.3
+8.16.0
+f8f880cc1a76b3d8f4b726e332ce23e18e0bfec1dbcb3735e5cb04f8b332448d  sim-ReducedGeometry/MH5_SimReduced_Airframe_LOD-2.stl
+65263124576b65c6e4ad11ed655f7c780e55378c7b9b1a62e9ffdde29e74d8c4  sim-ReducedGeometry/MH5_SimReduced_ElevonLeft_LOD-2.stl
+e8715794eca2c7d043b2c81ed8eb2b81a3e35ee04d3fd8716112511adc5c4cb8  sim-ReducedGeometry/MH5_SimReduced_ElevonRight_LOD-2.stl
+6b4d766afed73125c204142de578345ce9779d7860d20c58785c7f2f455c7ca1  sim-ReducedGeometry/MH5_SimReduced_TiltMountLeft_LOD-2.stl
+012919dcf1060064bf4de9478ee63869ac87cc7ba23fcca6a4c4636e4be728e4  sim-ReducedGeometry/MH5_SimReduced_TiltMountRight_LOD-2.stl
+Airframe 15524 triangles, mm [-230.747 -400.     -42.618] [165.    400.     59.898]
+ElevonLeft 846 triangles, mm [-158.77   100.3     -8.308] [-110.     339.7      3.507]
+ElevonRight 846 triangles, mm [-158.77  -339.7     -8.308] [-110.    -100.3      3.507]
+TiltMountLeft 5468 triangles, mm [ 65.597 107.    -23.364] [ 93.935 136.098   9.072]
+TiltMountRight 5468 triangles, mm [  65.597 -136.098  -23.364] [  93.935 -107.       9.072]
+Rejected parts
+Rejected scale
+Rejected position
+Rejected axes
+Valid.
+Valid.
+Gazebo scene: minihawk with five resolved visual meshes
+PASS MH01
+e8a876596ec31a8dc1ba4549aa653aa80b5731b56a56ffa9ff0cdfb23fb5fc94  reports/mh01.png
