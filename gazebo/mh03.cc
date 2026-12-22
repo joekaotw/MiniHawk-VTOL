@@ -12,6 +12,8 @@
 #include <gz/sim/System.hh>
 #include <gz/sim/Util.hh>
 
+#include "sitl.hh"
+
 namespace mh {
 using namespace gz::sim;
 using Vec = gz::math::Vector3d;
@@ -27,6 +29,7 @@ struct Motor {
 
 class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
   std::array<Motor, 3> motors{{{"m1","RotorRight"}, {"m2","RotorLeft"}, {"m4","RotorRear"}}};
+  Bridge bridge;
   Link body;
   std::vector<Link> links;
   double charge{}, capacity{}, resistance{}, efficiency{};
@@ -51,6 +54,8 @@ class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
       m.k = p.Y();
       m.arm = p.Z();
     }
+    if (cfg->HasElement("truth"))
+      bridge.start(model, ecm, cfg->Get<std::string>("truth"));
     capacity = cfg->Get<double>("capacity_ah") * 3600;
     charge = capacity * cfg->Get<double>("soc");
     resistance = cfg->Get<double>("resistance");
@@ -67,6 +72,7 @@ class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
   void PreUpdate(const UpdateInfo &info, EntityComponentManager &ecm) override {
     const double dt = std::chrono::duration<double>(info.dt).count();
     if (info.paused || dt <= 0) return;
+    bridge.step(ecm, body, motors, std::chrono::duration<double>(info.simTime).count(), dt);
     const auto pose = worldPose(body.Entity(), ecm);
     double power = 4;  // electronics
     for (auto &m : motors) {
