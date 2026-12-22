@@ -1,0 +1,7 @@
+# Local image ID, not a registry manifest digest
+ai-brain-for-drone:sitl-stage17 sha256:62753879bd322cb188efea72a9a64c07531b1751403a59ed35ed884176f0d2f3
+ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+python 3.12.3
+numpy 2.2.6
+Pillow 11.2.1
+gz-sim 8.16.0

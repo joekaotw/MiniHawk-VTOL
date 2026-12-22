@@ -1,0 +1,16 @@
+name: minihawk
+services:
+  dev:
+    build: ./docker
+    image: minihawk:mh01
+    working_dir: /work
+    volumes:
+      - ./sim-ReducedGeometry:/work/sim-ReducedGeometry:ro
+      - ./gazebo:/work/gazebo:ro
+      - ./reports:/work/reports
+    environment:
+      GZ_SIM_RESOURCE_PATH: /work:/work/gazebo
+      SDF_PATH: /work:/work/gazebo
+      GZ_IP: 127.0.0.1
+    command: ["sleep", "infinity"]
+    init: true

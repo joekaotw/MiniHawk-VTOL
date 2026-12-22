@@ -1,0 +1,17 @@
+<sdf version="1.9">
+  <world name="mh01">
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.12 0.16 0.22 1</background>
+      <grid>false</grid>
+    </scene>
+    <light name="key" type="directional">
+      <direction>-0.5 0.3 -1</direction>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+    </light>
+    <include>
+      <uri>model://minihawk</uri>
+      <pose>0 0 0.2 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

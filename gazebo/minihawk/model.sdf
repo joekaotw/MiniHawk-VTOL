@@ -1,0 +1,73 @@
+<sdf version="1.9">
+  <model name="minihawk">
+    <static>true</static>
+    <link name="body">
+      <!-- The five meshes share one origin. Rotate FRD to FLU. -->
+      <visual name="Airframe">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://sim-ReducedGeometry/MH5_SimReduced_Airframe_LOD-2.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.63 0.72 0.81 1</ambient>
+          <diffuse>0.76 0.85 0.94 1</diffuse>
+        </material>
+      </visual>
+      <visual name="ElevonLeft">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://sim-ReducedGeometry/MH5_SimReduced_ElevonLeft_LOD-2.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02 0.48 0.52 1</ambient>
+          <diffuse>0.02 0.58 0.62 1</diffuse>
+        </material>
+      </visual>
+      <visual name="ElevonRight">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://sim-ReducedGeometry/MH5_SimReduced_ElevonRight_LOD-2.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02 0.48 0.52 1</ambient>
+          <diffuse>0.02 0.58 0.62 1</diffuse>
+        </material>
+      </visual>
+      <visual name="TiltMountLeft">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://sim-ReducedGeometry/MH5_SimReduced_TiltMountLeft_LOD-2.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.95 0.36 0.07 1</ambient>
+          <diffuse>1 0.42 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="TiltMountRight">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://sim-ReducedGeometry/MH5_SimReduced_TiltMountRight_LOD-2.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.95 0.36 0.07 1</ambient>
+          <diffuse>1 0.42 0.09 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
