@@ -1,0 +1,79 @@
+{
+  "steps": [
+    {
+      "axis": "roll",
+      "target": 6,
+      "start": 43.042,
+      "rise_s": 0.3200000000000003,
+      "settle_s": 0.5,
+      "overshoot": 0.013180367723005793,
+      "tail_mae": 0.1143761948829382,
+      "mae": 0.1831786103418893,
+      "passed": true
+    },
+    {
+      "axis": "roll",
+      "target": -6,
+      "start": 48.062,
+      "rise_s": 0.35999999999999943,
+      "settle_s": 0.480000000000004,
+      "overshoot": 0.0,
+      "tail_mae": 0.11720377979909519,
+      "mae": 0.18752459931958992,
+      "passed": true
+    },
+    {
+      "axis": "pitch",
+      "target": 4,
+      "start": 53.042,
+      "rise_s": 1.9200000000000017,
+      "settle_s": 0.6199999999999974,
+      "overshoot": 0.0,
+      "tail_mae": 0.07147491045130026,
+      "mae": 0.22297480960879051,
+      "passed": true
+    },
+    {
+      "axis": "pitch",
+      "target": -5,
+      "start": 58.062,
+      "rise_s": null,
+      "settle_s": null,
+      "overshoot": 0.0,
+      "tail_mae": 0.26396223604680996,
+      "mae": 0.31695545537861053,
+      "passed": false
+    },
+    {
+      "axis": "yaw_rate",
+      "target": 18,
+      "start": 63.062,
+      "rise_s": 0.30000000000000426,
+      "settle_s": 1.9000000000000057,
+      "overshoot": 0.14408530841611533,
+      "tail_mae": 0.1681034786563881,
+      "mae": 0.2727792539114974,
+      "passed": false
+    },
+    {
+      "axis": "yaw_rate",
+      "target": -18,
+      "start": 68.062,
+      "rise_s": 0.28000000000000114,
+      "settle_s": null,
+      "overshoot": 0.061643047894323066,
+      "tail_mae": 0.26983531828072604,
+      "mae": 0.3395646122541318,
+      "passed": false
+    }
+  ],
+  "height_error_m": 0.03730000000000011,
+  "angle_deg": 6.079082206338034,
+  "residual": [
+    0.1614543500477098,
+    0.17159570302152538,
+    1.1182703766468052
+  ],
+  "score": 0.2538295568024182,
+  "passed": false
+}

@@ -1,0 +1,3 @@
+usage: tune.py [-h] [--rate {500,1000}] [--reverse] [--mission]
+               folder {base,a,b,c}
+tune.py: error: argument --rate: invalid choice: 750 (choose from 500, 1000)

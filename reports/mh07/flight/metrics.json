@@ -1,0 +1,25 @@
+{
+  "high_alpha_inbound_s": 1.18,
+  "duration_s": 104.02000000000001,
+  "takeoff_m": 17.997500000000002,
+  "minimum_outbound_m": 17.057100000000002,
+  "minimum_inbound_m": 18.8594,
+  "peak_attitude_deg": 30.573371722857807,
+  "cruise_distance_m": 96.125,
+  "cruise_speed_mps": [
+    15.922,
+    16.2215
+  ],
+  "cruise_height_range_m": 0.29100000000000037,
+  "cruise_rear_max_N": 9.17555e-34,
+  "braking_distance_m": 53.8981752153039,
+  "hover_height_m": 19.449833532934132,
+  "hover_range_m": 0.0057000000000009265,
+  "hover_drift_m": 0.7221224896096029,
+  "hover_speed_max_mps": 0.292657,
+  "touchdown_speed_mps": 0.196551,
+  "landing_offset_m": 386.3717952188151,
+  "landing_drift_m": 0.0976864043764337,
+  "end_soc": 0.731233,
+  "energy_Wh": 5.74768782425
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.0 — MH07
+
+- Add an optional VTOL rate PID profile and paired step tests. Keep the previous simulation defaults.
+- 新增模擬專用的垂直模式增益與階躍測試。保留舊版預設。[重跑說明](gazebo/MH07.md) · [測試報告](reports/tests/stage-MH07-20261222-01.md)
+
 ## v2.6.0 — MH06
 
 - Add a continuous ground takeoff, fixed-wing flight, hover and vertical landing test. Keep the MH05 propulsion model.
