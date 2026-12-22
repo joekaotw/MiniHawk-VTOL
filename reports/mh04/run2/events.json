@@ -1,0 +1,10 @@
+{
+  "arm_ack": true,
+  "takeoff_ack": true,
+  "land_mode": true,
+  "land_complete": true,
+  "armed": 26.042,
+  "takeoff": 26.042,
+  "land": 49.062,
+  "disarm": 73.062
+}

@@ -1,0 +1,14 @@
+{
+  "hold_start_s": 39.062,
+  "hold_end_s": 49.062,
+  "samples": 501,
+  "height_min_m": 4.99222,
+  "height_max_m": 5.00563,
+  "hover_radius_m": 0.20117140564526065,
+  "mission_radius_m": 0.2395688380673914,
+  "max_descent_speed_below_15cm_mps": 0.196596,
+  "contact_s": 65.622,
+  "final_height_m": 1.55924e-06,
+  "final_vz_mps": 0.00190204,
+  "elapsed_s": 47.019999999999996
+}

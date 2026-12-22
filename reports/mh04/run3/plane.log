@@ -1,0 +1,52 @@
+Setting SIM_RATE_HZ=500.000000
+Setting SIM_SPEEDUP=5.000000
+Starting SITL: JSON
+Home: -35.363262 149.165237 alt=584.000000m hdg=0.000000
+JSON control interface set to 127.0.0.1:19042
+Starting sketch 'ArduPlane'
+Starting SITL input
+Using Irlock at port : 9005
+UDP connection 127.0.0.1:14604
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+
+JSON received:
+	timestamp
+	imu: gyro
+	imu: accel_body
+	position
+	quaternion
+	velocity
+
+Skipping port (null)
+Skipping port (null)
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+validate_structures:538: Validating structures
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Skipping port (null)
+Skipping port (null)
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Skipping port (null)
+Skipping port (null)
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+Loaded defaults from /workspace/MiniHawk-VTOL/.verification/mh04/gazebo/mh04.parm
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.4.0 — MH04
+
+- Add ArduPlane 4.7.3 SITL and vertical flight checks. Keep the MH03 open-loop entry point.
+- 新增 MiniHawk 閉迴路起降及懸停測試。保留 MH03 原介面。[重現步驟](gazebo/MH04.md) · [測試報告](reports/tests/stage-MH04-20261222-01.md)
+
 ## v2.3.0 — MH03
 
 - Add a free-body Gazebo model with rotor thrust, reaction torque and a synthetic 4S battery. Retain the MH01 and MH02 entry points.
