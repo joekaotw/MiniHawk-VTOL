@@ -59,7 +59,8 @@ class Power : public System, public ISystemConfigure, public ISystemPreUpdate {
     if (cfg->HasElement("truth"))
       bridge.start(model, ecm, cfg->Get<std::string>("truth"), cfg->HasElement("wing_log"));
     if (cfg->HasElement("wing_log"))
-      wing.start(model, ecm, cfg->Get<std::string>("wing_log"));
+      wing.start(model, ecm, cfg->Get<std::string>("wing_log"), cfg->HasElement("platform_launch")
+                 && cfg->Get<bool>("platform_launch"));
     capacity = cfg->Get<double>("capacity_ah") * 3600;
     charge = capacity * cfg->Get<double>("soc");
     resistance = cfg->Get<double>("resistance");

@@ -8,22 +8,19 @@ from mission import HERE, add, trial, world
 from verify_wing import check
 
 
-def setup(folder, rate):
+def setup(folder, rate, platform=True):
     world(folder)
     path = folder / "mh04.sdf"
     tree = ET.parse(path)
     w = tree.find("world")
-    w.set("name", "mh05")
+    w.set("name", "mh05" if platform else "mh06")
     w.find("physics/max_step_size").text = str(1/rate)
-    # A cliff launch, with a lower landing surface 100 m below the platform.
-    ground = add(w, "model", name="valley")
-    add(ground, "static", "true")
-    base_link = add(ground, "link", name="valley_floor")
-    surface = add(base_link, "collision", name="surface")
-    add(surface, "pose", "250 0 -100.05 0 0 0")
-    add(add(add(surface, "geometry"), "box"), "size", "1500 1500 .1")
-    w.find("model[@name='floor']//size").text = "1 1 .10"
+    if platform:
+        cliff(w)
+    else:
+        w.find("model[@name='floor']//size").text = "3000 3000 .10"
     model = w.find("model[@name='minihawk']")
+    add(model.find("plugin"), "platform_launch", str(platform).lower())
     add(model.find("plugin"), "wing_log", str(folder / "wing.csv"))
     ET.indent(tree)
     tree.write(path)
@@ -42,6 +39,16 @@ SERVO8_MAX 2000
 SERVO7_TRIM 1560
 SERVO8_TRIM 1560
 """)
+
+
+def cliff(w):
+    ground = add(w, "model", name="valley")
+    add(ground, "static", "true")
+    base_link = add(ground, "link", name="valley_floor")
+    surface = add(base_link, "collision", name="surface")
+    add(surface, "pose", "250 0 -100.05 0 0 0")
+    add(add(add(surface, "geometry"), "box"), "size", "1500 1500 .1")
+    w.find("model[@name='floor']//size").text = "1 1 .10"
 
 
 def fly(link, procs, folder):
